@@ -72,3 +72,8 @@ The code stays simple on purpose — here's what to set up before going live: Th
 **Edtech Gateway Cutover: AI calls & cost**
 - **Edtech Gateway Cutover:** AI is OpenAI-compatible: keep your OpenAI client, just set `base_url="https://api.infrai.cc/v1"`. `model:"auto"` routes to the best/cheapest live vendor; pin `"deepseek-chat"`/`"gpt-4o-mini"` when you need to.
 - **Edtech Gateway Cutover:** Every response carries cost/vendor in the extra `infrai` field + `X-Infrai-*` headers; pick the cheapest model that works and watch `GET /v1/account/usage`.
+
+## FAQ
+
+**Do I need anything besides `INFRAI_API_KEY`?**  
+No — `npx tsx` and the key. `src/course_delivery.ts` wraps `chat.completions` in an ordinary HTTPS request, so there is no SDK to install or keep in sync. For a edtech gateway cutover example that is the entire dependency story.
